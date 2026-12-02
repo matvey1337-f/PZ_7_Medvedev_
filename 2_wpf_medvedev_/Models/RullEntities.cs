@@ -1,13 +1,22 @@
-﻿using System.Collections.Generic;
-using _2_wpf_medvedev_.Services;
+﻿using System.Data.Entity;
 
 namespace _2_wpf_medvedev_.Models
 {
-    public class RullEntities
+    public class RullEntities : DbContext
     {
-        public static List<User> Users = new List<User>
+        public RullEntities() : base("name=RullEntities")
         {
-            new User { UserLogin = "admin", UserPassword = Hash.HashPassword("123"), RoleName = "Клиент" }
-        };
+        }
+
+        public DbSet<User> Users { get; set; }
+        public DbSet<LoginHistory> LoginHistories { get; set; }
+
+        protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<User>().HasKey(u => u.ID_User);
+            modelBuilder.Entity<LoginHistory>().HasKey(h => h.ID_Login_History);
+        }
     }
 }
